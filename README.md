@@ -51,11 +51,11 @@ MissingNo.Zero is a Pokémon Showdown bot trained only by self-play reinforcemen
     <td width="50%"><img src="media/board_gen7.png" width="100%"
          alt="The top 10 of Showdown's gen7randombattle top-500 board at its peak, 3:43 pm EDT on 2026-10-24, as the Wayback Machine captured it: MissingNo.ZeroBot at #1 with Elo 1900, GXE 89.3%, Glicko-1 1900 ± 25; other players' names blanked"></td>
     <td width="50%"><img src="media/board_gen9_rank1.png" width="100%"
-         alt="The top 10 of Showdown's gen9randombattle top-500 board at 10:50 am EST on 2026-11-07, from my phone: MissingNo.ZeroBot at #1 with Elo 2421, GXE 93.5%, Glicko-1 2004 ± 25; other players' names blanked"></td>
+         alt="The top 10 of Showdown's gen9randombattle top-500 board at 3:29 am EST on 2026-11-17: MissingNo.ZeroBot at #1 with Elo 2529, GXE 92.8%, Glicko-1 1980 ± 25; other players' names blanked"></td>
   </tr>
   <tr>
     <td align="center"><b>#1</b> on 2026-10-24 · peak Elo 1900 · <a href="https://web.archive.org/web/20261024193431/https://pokemonshowdown.com/ladder/gen7randombattle?snap=1792870430">archived at #1</a></td>
-    <td align="center"><b>#1</b> on 2026-11-07 · Elo 2421 at #1 · my screenshot (no archive capture at #1)</td>
+    <td align="center"><b>#1</b> on 2026-11-07 · peak Elo 2529 · <a href="https://web.archive.org/web/20261111003412/https://pokemonshowdown.com/ladder/gen9randombattle">archived at #1</a></td>
   </tr>
 </table>
 
@@ -92,10 +92,10 @@ MissingNo.Zero is a Pokémon Showdown bot trained only by self-play reinforcemen
 
 ## How it learns
 
-The idea comes from AlphaZero ([Silver et al., 2018](https://doi.org/10.1126/science.aar6404)): one general algorithm that learns from self-play alone. Each Pokémon generation is basically a new game for the same algorithm. The only things I change per generation are the rules, the input encoding, and a few training and search settings.
+The idea comes from AlphaZero ([Silver et al., 2018](https://doi.org/10.1126/science.aar6404)): one general algorithm that learns from self-play only. The only things I change per generation are the rules, the input encoding, and a few training and search settings.
 
 - **Self-play.** Each agent learns only from games against itself and its past versions.
-- **PPO.** A small policy-and-value network (about 3M parameters), trained with proximal policy optimization ([Schulman et al., 2017](https://arxiv.org/abs/1707.06347)). My starting recipe came from [Wang (2024)](https://dspace.mit.edu/handle/1721.1/153888).
+- **PPO.** A policy-and-value network, trained with proximal policy optimization ([Schulman et al., 2017](https://arxiv.org/abs/1707.06347)). My starting recipe came from [Wang (2024)](https://dspace.mit.edu/handle/1721.1/153888).
 - **Search only at play time.** On the ladder, a short look-ahead search guided by the network's own policy and value picks each move.
 
 ### Strength against Foul Play
@@ -109,37 +109,37 @@ I used [Foul Play](https://github.com/pmariglia/foul-play) for my offline evals,
 | 4 | 61.6% ± 2.2 | 67.5% ± 2.0 | 2,000 |
 | 6 | 66.4% ± 5.8 | 68.4% ± 5.7 | 256 |
 | 7 | 66.8% ± 5.8 | 71.9% ± 5.5 | 256 |
-| 9 | 66.7% ± 1.7 | not measured | 3,000 |
-
-<sub>± is half the width of the 95% Wilson interval. Compare within a row only: Foul Play's search budget is fixed per generation. For gens 2, 4 and 6 these games used a smaller search than the ladder did. Gen 9's row is its #1 model; its search column was not measured.</sub>
+| 9 | 71.4% ± 3.0 | 81.2% ± 2.6 | ~900 |
 
 ### Training cost
 
 Every network was trained from scratch (random weights).
 
-| Gen | Self-play games | Hardware | Time to train | Games per hour | Rented compute | Cost per million games |
+| Gen | Self-play games | Hardware | Time to train | Games/s | Rented compute | Cost per million games |
 |---|---|---|---|---|---|---|
-| 1 | about 2.6M | laptop (Apple M4 Pro) | about 40 hours | about 65,000 | none | none |
-| 2 | about 9.1M | rented GPU | about 3 days | about 125,000 | about $160 | about $18 |
-| 4 | about 17.8M | rented GPU | about 6 days | about 125,000 | about $230 | about $13 |
-| 6 | about 16.3M | rented GPU | about 4 days | about 170,000 | about $170 | about $10 |
-| 7 | about 16.4M | rented GPU | about 4 days | about 170,000 | about $220 | about $13 |
-| 9 | about 49.5M (22.6M, then 26.9M more) | rented GPU | about 9 days | about 230,000 | about $350 | about $7 |
+| 1 | about 2.6M | laptop (Apple M4 Pro) | about 40 hours | ~18 | none | none |
+| 2 | about 9.1M | rented GPU | about 3 days | ~35 | about $160 | about $18 |
+| 4 | about 17.8M | rented GPU | about 6 days | ~35 | about $230 | about $13 |
+| 6 | about 16.3M | rented GPU | about 4 days | ~47 | about $170 | about $10 |
+| 7 | about 16.4M | rented GPU | about 4 days | ~47 | about $220 | about $13 |
+| 9 | about 49.5M (22.6M, then 26.9M more) | rented GPU | about 9 days | ~64 | about $350 | about $7 |
 
-### Post-optimization training cost
+### Training cost (post optimization work)
 
-After the campaign I spent a few days speeding up the training pipeline. The learning algorithm didn't change.
+After the campaign I sped up the training pipeline without changing the learning algorithm.
 
-| | Games per hour | Cost per million games |
+| Setup | Games/s | Cost per million games |
 |---|---|---|
-| Before | about 120,000 | about $12 |
-| After, same network, one GPU | about 740,000 (6x faster) | about $1.80 (7x cheaper) |
-| After, same network, two GPUs | about 1,060,000 (9x faster) | about $2.40 (5x cheaper) |
-| After, network three times as large, one GPU | about 630,000 (5x faster) | about $2 (6x cheaper) |
+| Before (Gen 9 campaign, 1 GPU) | ~30 | ~$13 |
+| After (Gen 9 Random, 3x larger net, 1 GPU) | ~340 (**11x faster**) | ~$0.57 (**23x cheaper**) |
+| After (Gen 9 OU, 3x larger net, 1 GPU) | ~370 (**12x faster**) | ~$0.55-$0.68 (**~20x cheaper**) |
+| After (Gen 1 on laptop, 0.8M net) | ~130 (**7x faster** than Sept) | $0 (laptop) |
 
-Before is gen 9's training before the optimizations; every After row is gen 9 on rented GPUs. At these rates, a run the size of gen 9's #1 (about 50M games) now costs about $90 and takes about 3 days.
+## Mini-projects & write-ups
 
-## How it differs from chess and Go
+- [Gen 1 #1 in 13 hours on a laptop](GEN1_IN_13_HOURS.md): I wanted to see how long it takes to train a Gen 1 bot from scratch on my Mac, start to finish. G1L reached #1 with 13.4 hours of training (6.35M games).
+
+## How Pokémon differs from chess and Go
 
 Most people know game-playing RL from chess and Go. Pokémon random battles are a different kind of game:
 
@@ -153,7 +153,7 @@ Most people know game-playing RL from chess and Go. Pokémon random battles are 
 - **[AlphaZero](https://doi.org/10.1126/science.aar6404)** (Silver et al., 2018) mastered chess, shogi and Go with one self-play algorithm, searching during training as well as play.
 - **[Wang (2024)](https://dspace.mit.edu/handle/1721.1/153888)** and **[Foul Play](https://pmariglia.github.io/posts/foul-play/)** (pmariglia, 2025) reported peak ranks of 8 and 3 on the gen 4 random-battle ladder.
 - **The [PokéAgent Challenge](https://arxiv.org/abs/2603.15563)** (Karten et al., 2026), a NeurIPS 2025 competition, was played in gen 1 OU and gen 9 OU on a separate server for AI agents, with no public-ladder rank.
-- **Earlier #1s.** To my knowledge, every earlier AI #1 was in gen 9, including Jaxcalibur's ([write-up](https://jaxcalibur.github.io/), [Smogon thread](https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/)). None reached #1 in gens 1, 2, 4, 6 or 7, or in more than one generation.
+- **[Jaxcalibur](https://jaxcalibur.github.io/)** ([Smogon thread](https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/)) reached #1 in gen 9 in August 2026 with self-play PPO (to my knowledge, every earlier AI #1 was in gen 9 only, not gens 1, 2, 4, 6 or 7). My gen 1 agents were already on the ladder then, and the last one built before its write-up reached #5; the write-up showed search in training wasn't needed, so I dropped it and adopted several of its ideas.
 
 ## FAQ
 
@@ -178,9 +178,6 @@ Yes. Every account has "bot" in its name and never posed as human.
 - Gens 2 and 6: registered bots, before the bot opt-in (2026-10-20); matched like any other account.
 - Gens 7 and 9: after the opt-in; only opted-in players and other bots.
 
-**How does this relate to Jaxcalibur?**<br>
-[Jaxcalibur](https://jaxcalibur.github.io/) reached #1 in gen 9 in August 2026 with self-play PPO. My gen 1 agents were already on the ladder then, and the last one built before its write-up reached #5. The write-up showed search in training wasn't needed, so I dropped it and adopted several of its ideas.
-
 **Will you release the code or weights?**<br>
 Not for now. Showdown's bot policy is new, and I'd rather not make it easier to run strong bots that don't follow it.
 
@@ -188,7 +185,7 @@ Not for now. Showdown's bot policy is new, and I'd rather not make it easier to 
 
 ## About
 
-Nick Greenquist · [Technical report (PDF)](missingno-zero.pdf) · [GitHub](https://github.com/nickgreenquist) · [Smogon thread](https://www.smogon.com/forums/threads/missingno-zero-a-pure-self-play-reinforcement-learning-bot-that-reached-1-on-five-random-battle-ladders.3790707/) · [Blog post](https://nickgreenquist.com/blog/projects/2026/11/02/missingno-zero-self-play-pokemon-showdown/)
+Nick Greenquist · [GitHub](https://github.com/nickgreenquist) · [Smogon thread](https://www.smogon.com/forums/threads/missingno-zero-a-pure-self-play-reinforcement-learning-bot-that-reached-1-on-five-random-battle-ladders.3790707/) · [Blog post](https://nickgreenquist.com/blog/projects/2026/11/02/missingno-zero-self-play-pokemon-showdown/)
 
 Built on [Pokémon Showdown](https://github.com/smogon/pokemon-showdown), [poke-env](https://github.com/hsahovic/poke-env),
 [pkmn/engine](https://github.com/pkmn/engine), [poke-engine](https://github.com/pmariglia/poke-engine) and
