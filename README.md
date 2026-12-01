@@ -51,7 +51,7 @@ MissingNo.Zero is a Pokémon Showdown bot trained only by self-play reinforcemen
     <td width="50%"><img src="media/board_gen7.png" width="100%"
          alt="The top 10 of Showdown's gen7randombattle top-500 board at its peak, 3:43 pm EDT on 2026-10-24, as the Wayback Machine captured it: MissingNo.ZeroBot at #1 with Elo 1900, GXE 89.3%, Glicko-1 1900 ± 25; other players' names blanked"></td>
     <td width="50%"><img src="media/board_gen9_rank1.png" width="100%"
-         alt="The top 10 of Showdown's gen9randombattle top-500 board at 3:29 am EST on 2026-11-17: MissingNo.ZeroBot at #1 with Elo 2529, GXE 92.8%, Glicko-1 1980 ± 25; other players' names blanked"></td>
+         alt="The top 10 of Showdown's gen9randombattle top-500 board at 10:50 am EST on 2026-11-07: MissingNo.ZeroBot at #1 with Elo 2421, GXE 93.5%, Glicko-1 2004 ± 25; other players' names blanked"></td>
   </tr>
   <tr>
     <td align="center"><b>#1</b> on 2026-10-24 · peak Elo 1900 · <a href="https://web.archive.org/web/20261024193431/https://pokemonshowdown.com/ladder/gen7randombattle?snap=1792870430">archived at #1</a></td>
