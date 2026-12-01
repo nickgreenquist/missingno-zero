@@ -59,36 +59,19 @@ MissingNo.Zero is a Pokémon Showdown bot trained only by self-play reinforcemen
   </tr>
 </table>
 
-## Real games on the public ladder
+## Watching the bot think in a real Showdown game
 
-<table>
-  <tr>
-    <td width="50%"><img src="media/battle_gen1.gif" width="100%" alt="A win on the gen-1 random-battle ladder over a 1588-rated player (opponent anonymized)"></td>
-    <td width="50%"><img src="media/battle_gen2.gif" width="100%" alt="A win on the gen-2 random-battle ladder over a 1377-rated player (opponent anonymized)"></td>
-  </tr>
-  <tr>
-    <td align="center">Gen 1 · beats a 1588-rated player</td>
-    <td align="center">Gen 2 · beats a 1377-rated player</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="media/battle_gen4.gif" width="100%" alt="A win on the gen-4 random-battle ladder over a 1521-rated player (opponent anonymized)"></td>
-    <td width="50%"><img src="media/battle_gen6.gif" width="100%" alt="A win on the gen-6 random-battle ladder over a 1740-rated player (opponent anonymized)"></td>
-  </tr>
-  <tr>
-    <td align="center">Gen 4 · beats a 1521-rated player</td>
-    <td align="center">Gen 6 · beats a 1740-rated player</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="media/battle_gen7.gif" width="100%" alt="A win on the gen-7 random-battle ladder over a 1692-rated player (opponent anonymized)"></td>
-    <td width="50%"><img src="media/battle_gen9.gif" width="100%" alt="A win on the gen-9 random-battle ladder over a 2385-rated player (opponent anonymized)"></td>
-  </tr>
-  <tr>
-    <td align="center">Gen 7 · beats a 1692-rated player</td>
-    <td align="center">Gen 9 · beats a 2385-rated player</td>
-  </tr>
-</table>
+<p align="center">
+  <img src="media/battle_gen9_insights.gif" width="100%" alt="A Gen 9 random-battle ladder comeback from a 23% win chance against a 2233-rated player, overlaid with MissingNo.ZeroBot's chosen move, whether search agreed with or overrode the neural network, its predicted opponent move, and its live win-probability curve">
+</p>
 
-<p align="center"><sub>Wins over high-Elo players it faced. Opponents anonymized.</sub></p>
+<p align="center">
+  <sub>Gen 9 Random Battle · comeback from 23% win chance vs. a 2233-rated player. Live overlay shows the bot's move choice, whether search agreed with or overrode the neural network, its predicted opponent move, and its win-chance curve.</sub>
+</p>
+
+<p align="center">
+  <a href="replays/README.md"><b>More real replays here →</b></a>
+</p>
 
 ## How it learns
 
