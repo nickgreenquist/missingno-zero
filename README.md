@@ -5,14 +5,14 @@
 <h1 align="center">MissingNo.Zero</h1>
 
 <p align="center">
-  <b>#1 on Pokémon Showdown's global random-battle ladders in six generations.</b>
+  <b>#1 on Pokémon Showdown's global ladders in six random-battle generations and OU gen 9.</b>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ladder%20%231-gens%201%20%C2%B7%202%20%C2%B7%204%20%C2%B7%206%20%C2%B7%207%20%C2%B7%209-ffcb05" alt="Ladder #1 in gens 1, 2, 4, 6, 7 and 9">
+  <img src="https://img.shields.io/badge/ladder%20%231-gens%201%20%C2%B7%202%20%C2%B7%204%20%C2%B7%206%20%C2%B7%207%20%C2%B7%209%20%2B%20OU%20gen%209-ffcb05" alt="Ladder #1 in Random-Battles gens 1, 2, 4, 6, 7, 9 and OU gen 9">
 </p>
 
-MissingNo.Zero is a Pokémon Showdown bot trained only by self-play reinforcement learning. Between September and November 2026 it reached #1 on the public random-battle ladders in six generations.
+MissingNo.Zero is a Pokémon Showdown bot trained only by self-play reinforcement learning. Between September and December 2026 it reached #1 on the public random-battle ladders in six generations and on the Gen 9 OU ladder.
 
 <table>
   <tr>
@@ -57,6 +57,16 @@ MissingNo.Zero is a Pokémon Showdown bot trained only by self-play reinforcemen
     <td align="center"><b>#1</b> on 2026-10-24 · peak Elo 1900 · <a href="https://web.archive.org/web/20261024193431/https://pokemonshowdown.com/ladder/gen7randombattle?snap=1792870430">archived at #1</a></td>
     <td align="center"><b>#1</b> on 2026-11-07 · peak Elo 2529 · <a href="https://web.archive.org/web/20261111003412/https://pokemonshowdown.com/ladder/gen9randombattle">archived at #1</a></td>
   </tr>
+  <tr>
+    <th width="50%">Gen 9 · OU</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="media/board_gen9ou_rank1.png" width="100%"
+         alt="The top 10 of Showdown's gen9ou top-500 board at 1:52 pm EST on 2026-12-09: missingnozerobot at #1 with Elo 1981, GXE 89.2%, Glicko-1 1898 ± 25; other players' names blanked"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>#1</b> on 2026-12-09 · peak Elo 1981 · <a href="https://web.archive.org/web/20261209185241/https://pokemonshowdown.com/ladder/gen9ou.json?includebots&snap=1796842360">archived board</a> · <a href="https://web.archive.org/web/20261209185253/https://pokemonshowdown.com/users/missingnozerobot?snap=1796842370">profile</a></td>
+  </tr>
 </table>
 
 ## Watching the bot think in a real Showdown game
@@ -75,7 +85,7 @@ MissingNo.Zero is a Pokémon Showdown bot trained only by self-play reinforcemen
 
 ## How it learns
 
-The idea comes from AlphaZero ([Silver et al., 2018](https://doi.org/10.1126/science.aar6404)): one general algorithm that learns from self-play only. The only things I change per generation are the rules, the input encoding, and a few training and search settings.
+The idea comes from AlphaZero ([Silver et al., 2018](https://doi.org/10.1126/science.aar6404)): one general algorithm that learns from self-play only. Unlike chess and Go, Pokémon involves hidden information, RNG, simultaneous moves, and (in Random Battles) randomly dealt teams — yet the only things I change per generation are the rules, the input encoding, and a few training and search settings.
 
 - **Self-play.** Each agent learns only from games against itself and its past versions.
 - **PPO.** A policy-and-value network, trained with proximal policy optimization ([Schulman et al., 2017](https://arxiv.org/abs/1707.06347)). My starting recipe came from [Wang (2024)](https://dspace.mit.edu/handle/1721.1/153888).
@@ -83,7 +93,7 @@ The idea comes from AlphaZero ([Silver et al., 2018](https://doi.org/10.1126/sci
 
 ### Strength against Foul Play
 
-I used [Foul Play](https://github.com/pmariglia/foul-play) for my offline evals, to measure each model's strength before putting it on the ladder. It's an open-source search bot that won the generation-9 OU track of the NeurIPS 2025 [PokéAgent Challenge](https://arxiv.org/abs/2603.15563). Here's each model's win rate against it, with play-time search off and on:
+I used [Foul Play](https://github.com/pmariglia/foul-play) for my offline evals, to measure each model's strength before putting it on the ladder. It's an open-source search bot that won the generation-9 OU track of the NeurIPS 2025 [PokéAgent Challenge](https://arxiv.org/abs/2603.15563). Here's each Random-Battle model's win rate against it, with play-time search off and on:
 
 | Gen | Without search | With search | Battles per column |
 |---|---|---|---|
@@ -94,7 +104,7 @@ I used [Foul Play](https://github.com/pmariglia/foul-play) for my offline evals,
 | 7 | 66.8% ± 5.8 | 71.9% ± 5.5 | 256 |
 | 9 | 71.4% ± 3.0 | 81.2% ± 2.6 | ~900 |
 
-### Training cost
+### Training cost (old)
 
 Every network was trained from scratch (random weights).
 
@@ -107,29 +117,20 @@ Every network was trained from scratch (random weights).
 | 7 | about 16.4M | rented GPU | about 4 days | ~47 | about $220 | about $13 |
 | 9 | about 49.5M (22.6M, then 26.9M more) | rented GPU | about 9 days | ~64 | about $350 | about $7 |
 
-### Training cost (post optimization work)
+### Training cost (now - post optimization efforts)
 
-After the campaign I sped up the training pipeline without changing the learning algorithm.
+After the campaign I sped up the training pipeline without changing the learning algorithm (full systems notes and ongoing benchmark updates in the [RTX 5090 training speedups gist](https://gist.github.com/nickgreenquist/b90fb5160161446d280f2760620dd392)):
 
 | Setup | Games/s | Cost per million games |
 |---|---|---|
-| Before (Gen 9 campaign, 1 GPU) | ~30 | ~$13 |
-| After (Gen 9 Random, 3x larger net, 1 GPU) | ~340 (**11x faster**) | ~$0.57 (**23x cheaper**) |
-| After (Gen 9 OU, 3x larger net, 1 GPU) | ~370 (**12x faster**) | ~$0.55-$0.68 (**~20x cheaper**) |
-| After (Gen 1 on laptop, 0.8M net) | ~130 (**7x faster** than Sept) | $0 (laptop) |
+| Before (Gen 9 campaign, 3.36M net, 1 GPU) | ~30 | ~$13 |
+| After (Gen 9 Random, 10.5M net, 1× RTX 5090) | 485–620 (**~16–20x faster**) | ~$0.32–$0.38 On-Demand (**~35–40x cheaper**) |
+| After (Gen 9 OU, 10.7M net, 1× RTX 5090) | 422–532 (**~14–18x faster**) | ~$0.39–$0.44 On-Demand (**~30–34x cheaper**) |
 
 ## Mini-projects & write-ups
 
 - [Gen 1 #1 in 13 hours on a laptop](GEN1_IN_13_HOURS.md): I wanted to see how long it takes to train a Gen 1 bot from scratch on my Mac, start to finish. G1L reached #1 with 13.4 hours of training (6.35M games).
-
-## How Pokémon differs from chess and Go
-
-Most people know game-playing RL from chess and Go. Pokémon random battles are a different kind of game:
-
-- **Hidden information.** You can't see the opponent's team, moves, items or abilities until they're revealed.
-- **Chance.** Damage rolls, accuracy, critical hits and side effects make every turn random.
-- **Simultaneous moves.** Both players pick at the same time, so being predictable gets punished.
-- **Random teams.** Every game starts from a new, randomly dealt matchup (chess and Go always start from the same position).
+- [Self-play PPO training speedups on a single RTX 5090 (Gist)](https://gist.github.com/nickgreenquist/b90fb5160161446d280f2760620dd392): LLM-written systems-engineering notes (drafted with AI from real benchmark logs) on pushing a 10.5M–10.7M self-play PPO stack to 422–620 games/s (~$0.79–$0.91 On-Demand per 100M decisions), plus parity gates and negative results.
 
 ## Prior work
 
@@ -141,16 +142,16 @@ Most people know game-playing RL from chess and Go. Pokémon random battles are 
 ## FAQ
 
 **Did it use any human data?**<br>
-No. No replays, no imitation of any player or bot, no scripted opponents.
+No replays, no imitation of any player or bot, no scripted opponents. All policy and value networks learned purely from self-play (Gen 9 OU uses standard human-built teams for the format; Random Battles uses Showdown's team generator).
 
 **How long did it take?**<br>
-I started on July 25, 2026. Gen 1 (the original goal) reached #1 66 days later, five #1s came by October 24, and gen 9's on November 7.
+I started on July 25, 2026. Gen 1 (the original goal) reached #1 66 days later, five #1s came by October 24, Gen 9 Random on November 7, and Gen 9 OU on December 9.
 
 **What did it run on?**<br>
-Gen 1 trained on my laptop. For each later generation I rented one GPU for a few days to speed things up. On the ladder, the network and all of its search ran on my laptop's CPU.
+Gen 1 trained on my laptop; all other generations trained on rented GPUs. For ladder play, every bot has always run on my MacBook (CPU / Apple Silicon MPS) — never on rented hardware.
 
 **What did it cost?**<br>
-About $2,120 of rented GPU time for the whole project through November 7, 2026, dead ends and tests included. The [Training cost](#training-cost) table covers only each final network's run.
+The first iterations cost ~$2,120 in rented GPU time through November 7, 2026 (dead ends and tests included; the [Training cost (old)](#training-cost-old) table shows each final run). I've since been actively optimizing the training stack to bring costs way down — see [Training cost (now - post optimization efforts)](#training-cost-now---post-optimization-efforts).
 
 **How was it benchmarked before laddering?**<br>
 Against Foul Play, at a fixed search budget (see [Strength against Foul Play](#strength-against-foul-play)).
@@ -159,7 +160,7 @@ Against Foul Play, at a fixed search budget (see [Strength against Foul Play](#s
 Yes. Every account has "bot" in its name and never posed as human.
 - Gens 1 and 4: #1 before Showdown had a bot policy (its bot registry opened 2026-10-13).
 - Gens 2 and 6: registered bots, before the bot opt-in (2026-10-20); matched like any other account.
-- Gens 7 and 9: after the opt-in; only opted-in players and other bots.
+- Gens 7 and 9 (including Gen 9 OU): after the opt-in; only opted-in players and other bots.
 
 **Will you release the code or weights?**<br>
 Not for now. Showdown's bot policy is new, and I'd rather not make it easier to run strong bots that don't follow it.
@@ -168,7 +169,7 @@ Not for now. Showdown's bot policy is new, and I'd rather not make it easier to 
 
 ## About
 
-Nick Greenquist · [GitHub](https://github.com/nickgreenquist) · [Smogon thread](https://www.smogon.com/forums/threads/missingno-zero-a-pure-self-play-reinforcement-learning-bot-that-reached-1-on-six-random-battle-ladders.3790707/)
+Nick Greenquist · [GitHub](https://github.com/nickgreenquist) · [pkmn.ai wiki](https://pkmn.ai/wiki/projects/MissingNo.Zero) · [Smogon thread](https://www.smogon.com/forums/threads/missingno-zero-a-pure-self-play-reinforcement-learning-bot-that-reached-1-on-six-random-battle-ladders.3790707/)
 
 Built on [Pokémon Showdown](https://github.com/smogon/pokemon-showdown), [poke-env](https://github.com/hsahovic/poke-env),
 [pkmn/engine](https://github.com/pkmn/engine), [poke-engine](https://github.com/pmariglia/poke-engine) and
